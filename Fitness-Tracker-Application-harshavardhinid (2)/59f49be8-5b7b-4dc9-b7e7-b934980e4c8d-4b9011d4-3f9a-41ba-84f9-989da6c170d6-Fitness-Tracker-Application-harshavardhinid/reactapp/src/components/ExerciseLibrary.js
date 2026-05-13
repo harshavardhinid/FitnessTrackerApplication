@@ -1,0 +1,5 @@
+import React, { useState } from 'react';
+// import { getExerciseLibrary, addExercise } from '../utils/api';
+import './ExerciseLibrary.css';const ExerciseLibrary = () => {    
+    // MOCK DATA - Replace with API call    
+    const [exercises, setExercises] = useState([        { id: 1, name: 'Bench Press', muscle_group: 'Chest' },        { id: 2, name: 'Squat', muscle_group: 'Legs' },    ]);    return (        <div className="exercise-library-container">            <h3>Exercise Library</h3>            {/* Form to add a new exercise would go here */}            <ul className="exercise-list">                {exercises.map(ex => (                    <li key={ex.id}>                        <span className="exercise-name">{ex.name}</span>                        <span className="muscle-group">{ex.muscle_group}</span>                    </li>                ))}            </ul>        </div>    );};export default ExerciseLibrary;
